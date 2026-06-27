@@ -1,0 +1,34 @@
+{
+  "Centralized": {
+    "avg_fairness": 0.551776857685423,
+    "final_fairness": 0.5591501658114407,
+    "avg_throughput": 64.0,
+    "total_gas": 0,
+    "avg_cost_efficiency": 64.0,
+    "stability": 0.915846312634317
+  },
+  "Basic Web3": {
+    "avg_fairness": 0.7461637434879365,
+    "final_fairness": 0.7159869802262206,
+    "avg_throughput": 42.905,
+    "total_gas": 28050,
+    "avg_cost_efficiency": 0.30651081827103377,
+    "stability": 0.9159294915663507
+  },
+  "Metadata Hash": {
+    "avg_fairness": 0.6802711078973581,
+    "final_fairness": 0.6880752400502317,
+    "avg_throughput": 42.695,
+    "total_gas": 42174,
+    "avg_cost_efficiency": 0.2028524125159437,
+    "stability": 0.8962895273937841
+  },
+  "W3V Full": {
+    "avg_fairness": 0.7388532144970066,
+    "final_fairness": 0.6666859128245884,
+    "avg_throughput": 44.245,
+    "total_gas": 74890,
+    "avg_cost_efficiency": 0.11838109297451659,
+    "stability": 0.9195653226940028
+  }
+}

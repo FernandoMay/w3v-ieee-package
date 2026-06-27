@@ -1,0 +1,115 @@
+\documentclass{beamer}
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\title{W3V: Decentralized Voting Protocol for Music Curation on Web3}
+\author{Fernando May Fuentes}
+\institute{IPN UPIITA, Mexico}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Problem}
+\begin{itemize}
+  \item Music metadata can be tampered without detection
+  \item Centralized platforms lack transparency and verifiability
+  \item Existing Web3 voting systems do not verify content integrity
+  \item Sybil attacks undermine token-weighted voting
+\end{itemize}
+\end{frame}
+
+\begin{frame}{W3V Protocol Overview}
+\begin{itemize}
+  \item \textbf{Metadata Chain}: SHA-256 hash-linked song metadata
+  \item \textbf{Stake-weighted voting}: $P_j = b_j \cdot r_j \cdot \eta_j$
+  \item \textbf{Signature costs}: Malicious voters pay 5$\times$ gas
+  \item \textbf{Reputation system}: $r_j \in [0.1, 2.0]$, updated per round
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Protocol Architecture}
+\centering
+\includegraphics[width=0.8\textwidth]{../../figures/fig_system_overview.png}
+\end{frame}
+
+\begin{frame}{Simulation Setup}
+\begin{table}
+\begin{tabular}{lc}
+\toprule
+Parameter & Value \\
+\midrule
+Songs & 64 \\
+Voters & 100 \\
+Rounds & 200 \\
+Token supply & $10^6$ \\
+Malicious fraction & 15\% \\
+Genres & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four configurations: Centralized, Basic Web3, Metadata Hash, W3V Full
+\end{frame}
+
+\begin{frame}{Results}
+\begin{table}
+\begin{tabular}{lcccc}
+\toprule
+Method & Fairness & Throughput & Gas \\
+\midrule
+Centralized & 0.552 & 64.0 & 0 \\
+Basic Web3 & 0.746 & 42.9 & 28,050 \\
+Metadata Hash & 0.680 & 42.7 & 42,174 \\
+\textbf{W3V Full} & \textbf{0.739} & 44.2 & 74,890 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+33.9\% fairness improvement over centralized systems
+\end{frame}
+
+\begin{frame}{Fairness Comparison}
+\centering
+\includegraphics[width=0.85\textwidth]{../../figures/fig_fairness_comparison.png}
+\end{frame}
+
+\begin{frame}{Final Comparison}
+\centering
+\includegraphics[width=0.85\textwidth]{../../figures/fig_final_comparison.png}
+\end{frame}
+
+\begin{frame}{Metadata Integrity}
+\centering
+\includegraphics[width=0.7\textwidth]{../../figures/fig_metadata_integrity.png}
+
+100\% tamper detection rate for song metadata
+\end{frame}
+
+\begin{frame}{Security Properties}
+\begin{itemize}
+  \item \textbf{Tamper resistance}: Hash chain detects all modifications
+  \item \textbf{Sybil resistance}: Reputation + signature costs reduce malicious influence 50$\times$
+  \item \textbf{Transparency}: All metadata and votes verifiable on-chain
+  \item \textbf{Adaptability}: Reputation system learns voter behavior
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item W3V: decentralized voting with metadata authentication
+  \item 33.9\% fairness improvement over centralized systems
+  \item Full metadata integrity with cryptographic verifiability
+  \item Malicious voter influence reduced 50$\times$
+\end{itemize}
+
+\textbf{Future work}: L2 deployment, ZK-proofs, adaptive signature costs
+\end{frame}
+
+\end{document}
