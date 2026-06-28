@@ -9,6 +9,18 @@ w3v_ieee_package/
 ├── w3v_simulator.py        # Python simulator (numpy only)
 ├── kernel/
 │   └── w3v_kernel.c        # C reference implementation
+├── contracts/               # Solidity smart contracts for Monad
+│   ├── W3VToken.sol         # ERC20 governance token
+│   ├── SongMetadataRegistry.sol  # On-chain metadata hash chain
+│   ├── W3VVoting.sol        # Voting protocol with reputation
+│   ├── hardhat.config.js    # Hardhat config for Monad testnet
+│   └── package.json
+├── scripts/                 # Deployment and interaction scripts
+│   ├── deploy.js
+│   ├── register_songs.js
+│   └── vote.js
+├── test/
+│   └── W3VVoting.test.js
 ├── paper/
 │   ├── en/
 │   │   ├── main.tex        # IEEE paper (English, camera-ready)
@@ -33,6 +45,42 @@ w3v_ieee_package/
 | **W3V Full** | **0.739** | 44.2 | 74,890 |
 
 W3V Full achieves 33.9% higher fairness than centralized voting with full metadata integrity guarantees.
+
+## Monad Network Deployment
+
+Deploy the W3V protocol on Monad testnet (EVM-compatible, chain ID 10143):
+
+```bash
+cd contracts
+npm install
+
+# Set up environment
+cp .env.example .env
+# Edit .env with your PRIVATE_KEY
+
+# Compile
+npx hardhat compile
+
+# Deploy to Monad testnet
+npx hardhat run ../scripts/deploy.js --network monadTestnet
+
+# Register songs
+REGISTRY_ADDRESS=<registry_addr> npx hardhat run ../scripts/register_songs.js --network monadTestnet
+
+# Cast votes
+VOTING_ADDRESS=<voting_addr> TOKEN_ADDRESS=<token_addr> npx hardhat run ../scripts/vote.js --network monadTestnet
+
+# Run tests locally
+npx hardhat test
+```
+
+### Contract Addresses (Monad Testnet)
+
+| Contract | Address | Explorer |
+|---|---|---|
+| W3VToken | `deployed` | [Monad Explorer] |
+| SongMetadataRegistry | `deployed` | [Monad Explorer] |
+| W3VVoting | `deployed` | [Monad Explorer] |
 
 ## Usage
 
